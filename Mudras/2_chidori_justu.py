@@ -12,7 +12,7 @@ import pygame
 MODEL_PATH = "mudra_model.pkl"
 SOUND_PATH = os.path.join("Assets", "Sounds", "Chidori.wav")
 SEQUENCE_CIBLE = ["BOEUF", "LIEVRE", "SINGE"]
-CONFIDENCE_THRESHOLD = 0.90
+CONFIDENCE_THRESHOLD = 0.95
 
 # --- CHARGEMENT DU MODELE IA ---
 if not os.path.exists(MODEL_PATH):
@@ -78,7 +78,7 @@ def extract_two_hands_features(hand_results):
 
 class JutsuComboTracker:
     """Machine à états validant la séquence de signes dans le temps."""
-    def __init__(self, sequence, hold_time=0.5, timeout=5):
+    def __init__(self, sequence, hold_time=0.25, timeout=3.5):
         self.sequence = sequence
         self.hold_time = hold_time
         self.timeout = timeout
@@ -131,7 +131,7 @@ def draw_lightning_bolt(overlay, start_pt, end_pt, segments=6, jitter=15, thickn
     pts.append(end_pt)
 
     for i in range(len(pts) - 1):
-        cv2.line(overlay, pts[i], pts[i + 1], (255, 130, 30), thickness + 3)
+        cv2.line(overlay, pts[i], pts[i + 1], (255, 10, 200), thickness + 3)
         cv2.line(overlay, pts[i], pts[i + 1], (255, 255, 255), max(1, thickness - 1))
 
 
@@ -168,7 +168,7 @@ cap = cv2.VideoCapture(0)
 tracker = JutsuComboTracker(SEQUENCE_CIBLE, hold_time=0.25, timeout=3.5)
 chidori_was_active = False
 
-print("Enchaîne : BOEUF -> LIEVRE -> SINGE, puis ouvre la main gauche ! ('q' pour quitter)")
+print("Enchaîne : BOEUF -> LIEVRE -> SINGE, puis ouvre la main droite ! ('q' pour quitter)")
 
 while cap.isOpened():
     ret, frame = cap.read()
